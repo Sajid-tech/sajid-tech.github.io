@@ -15,7 +15,8 @@
    <link rel="stylesheet" href="assets/css/styles.css">
 
    <title>Sajid Portfolio</title>
-   <script>
+  
+<script>
   (async function () {
     const cliUrl = "https://sajiddev.is-a.dev/command-shortner-cli/";
     const fallbackUrl = "https://sajidhussain.is-a.dev/";
@@ -23,16 +24,20 @@
     try {
       const response = await fetch(cliUrl, {
         method: "HEAD",
-        cache: "no-store",
-        mode: "no-cors"
+        cache: "no-store"
       });
 
-      window.location.replace(cliUrl);
+      if (response.ok) {
+        window.location.replace(cliUrl);
+      } else {
+        window.location.replace(fallbackUrl);
+      }
     } catch (error) {
       window.location.replace(fallbackUrl);
     }
   })();
 </script>
+
 </head>
 
 <body>
